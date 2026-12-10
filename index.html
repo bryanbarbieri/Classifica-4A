@@ -639,7 +639,7 @@
   function renderAll() {
     // Calcola punteggi partendo dai movimenti salvati
     const scores = {};
-    GROUPS.forEach(g => scores[g.id] = 0);
+    GROUPS.forEach(g => scores[g.id] = 100);
 
     movements.forEach(m => {
       if (scores[m.gruppoId] !== undefined) {
