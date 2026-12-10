@@ -217,6 +217,11 @@
     .pos-2 .group-points { color: var(--silver); }
     .pos-3 .group-points { color: #f59e0b; }
 
+    .group-points.negative {
+      color: var(--malus);
+      background: var(--malus-bg);
+    }
+
     /* Storico Movimenti */
     .panel {
       background: var(--card);
@@ -530,14 +535,16 @@
   };
 
   // =========================================================================
-  // 2. SQUADRE E REGOLAMENTO
+  // 2. SQUADRE, PUNTEGGIO INIZIALE E REGOLAMENTO
   // =========================================================================
+  const STARTING_POINTS = 100;
+
   const GROUPS = [
-    { id: "gruppo1", name: "Gruppo 1", members: ["Di Meo", "Barbieri", "Antonini", "Bettini", "Tassinati"] },
-    { id: "gruppo2", name: "Gruppo 2", members: ["Brigliadori", "Riguzzi", "Zoffoli", "Miraglia", "Calogiuri"] },
-    { id: "gruppo3", name: "Gruppo 3", members: ["Alessandri", "Evangelisti", "Savini", "De Salve", "Pesaresi"] },
-    { id: "gruppo4", name: "Gruppo 4", members: ["Ciracò", "Giorgini", "Buda", "Casali"] },
-    { id: "gruppo5", name: "Gruppo 5", members: ["Gasperini", "Biandronni", "Magnani", "Lombardi", "Placuzzi", "Esposto"] }
+    { id: "gruppo1", name: "Fiamma Nera", members: ["Di Meo", "Barbieri", "Antonini", "Bettini", "Tassinati"] },
+    { id: "gruppo2", name: "Punto Zero", members: ["Brigliadori", "Riguzzi", "Zoffoli", "Miraglia", "Calogiuri"] },
+    { id: "gruppo3", name: "Nova Stella", members: ["Alessandri", "Evangelisti", "Savini", "De Salve", "Pesaresi"] },
+    { id: "gruppo4", name: "Scacco Matto", members: ["Ciracò", "Giorgini", "Buda", "Casali"] },
+    { id: "gruppo5", name: "Lupi d'Acciaio", members: ["Gasperini", "Biandronni", "Magnani", "Lombardi", "Placuzzi", "Esposto"] }
   ];
 
   const RULES = [
@@ -637,9 +644,9 @@
   }
 
   function renderAll() {
-    // Calcola punteggi partendo dai movimenti salvati
+    // Calcola punteggi partendo da STARTING_POINTS + movimenti salvati
     const scores = {};
-    GROUPS.forEach(g => scores[g.id] = 100);
+    GROUPS.forEach(g => scores[g.id] = STARTING_POINTS);
 
     movements.forEach(m => {
       if (scores[m.gruppoId] !== undefined) {
@@ -659,6 +666,7 @@
     ranked.forEach((g, idx) => {
       const pos = idx + 1;
       const posClass = pos <= 3 ? `pos-${pos}` : "";
+      const negClass = g.points < 0 ? "negative" : "";
       const medalIcon = pos === 1 ? "🥇" : pos === 2 ? "🥈" : pos === 3 ? "🥉" : `${pos}°`;
 
       const card = document.createElement("div");
@@ -671,7 +679,7 @@
             <div class="group-members">${escapeHtml(g.members.join(" • "))}</div>
           </div>
         </div>
-        <div class="group-points">${g.points} pt</div>
+        <div class="group-points ${negClass}">${g.points} pt</div>
       `;
       leaderboardEl.appendChild(card);
     });
@@ -832,3 +840,4 @@
 </script>
 </body>
 </html>
+
